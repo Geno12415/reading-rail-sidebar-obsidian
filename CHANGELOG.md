@@ -3,6 +3,14 @@
 All notable changes to this plugin are documented here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 0.2.3 — 2026-10-02
+
+- Combine a fixed text-density scale with per-note peaks: uniformly dense notes
+  no longer look identical to uniformly sparse notes; keep the existing tick
+  count, smoothing, and 8–28px length range.
+- Reattach the ruler when a Markdown note switches to reading mode and accept
+  preview containers that are themselves the scrolling element.
+
 ## 0.2.2
 
 - Sponsorship now points at GitHub Sponsors only; the previous

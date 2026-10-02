@@ -30,8 +30,9 @@ document is.
 
 Dense stretches — long paragraphs, tables, code — grow into peaks, mirroring the
 heat-curve you'd see under a video player's progress bar. Sparse stretches stay
-short. The curve is Gaussian-smoothed, so peaks rise and fall gradually instead
-of stepping.
+short. Length combines local peaks with a fixed density scale, so an overall
+dense note is visibly longer than an overall sparse note. The curve is
+Gaussian-smoothed, so peaks rise and fall gradually instead of stepping.
 
 Tick **thickness** is uniform; only length varies. The tick you are currently
 reading is highlighted.
@@ -49,11 +50,10 @@ again next session.
 
 ## How it works
 
-The plugin uses only public Obsidian APIs — headings come from
-`metadataCache.getFileCache()`, jumps go through
-`view.currentMode.applyScroll()` — so it is not affected by updates to other
-plugins or to Obsidian's internal DOM. Density is measured from the rendered
-blocks at paint time and cached per file.
+Headings come from Obsidian's `metadataCache.getFileCache()`. Scrolling and the
+rail use the active Markdown view's edit or preview container; these view
+adapters depend on Obsidian's DOM and may need maintenance after app updates.
+Density is measured from the rendered blocks at paint time and cached per file.
 
 ## Usage
 
@@ -90,8 +90,9 @@ notice are available in **Chinese and English**. Pick a language at the top of
 the settings page: `Auto` follows Obsidian's own language, or pin it to
 `简体中文` / `English` explicitly.
 
-Adding another language is a pure data change — an extra entry in
-`locales.js` — with no build step involved.
+To add another language, add an entry in `locales.js`, then regenerate the
+inlined companion modules in `main.js` before packaging. The installed plugin
+loads the translations from that self-contained file.
 
 ## Privacy
 
@@ -112,6 +113,8 @@ machine.
 
 右侧那条刻度用**长度**反映正文的文本密度 —— 长段落、表格、代码这些密集处会鼓成峰，
 像视频进度条底下的热度曲线；疏的地方保持短。曲线经高斯平滑，有起伏过渡而非突变。
+长度同时参考一条固定密度标尺，所以整篇密集的笔记也会比整篇稀疏的笔记更长，
+不再只比较同一篇内部的峰谷。阅读模式和编辑模式都显示刻度。
 刻度**粗细统一**，只有长度变化。可在刻度条上拖动或点击来定位。
 
 安装：在社区插件里搜 "Reading Rail Sidebar"，或从 Release 下载三个文件放进
