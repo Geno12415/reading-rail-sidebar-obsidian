@@ -27,19 +27,20 @@ const {
    【内联模块 · 自动生成，请勿手改这一段】
    ------------------------------------------------------------
    以下三段来自仓库里的 locales.js / i18n.js / sponsor.js，
-   由打包脚本 bundle-inline.js 拼接到此（脚本在 _scratch/_i18n/）。
+   由打包脚本 bundle-inline.cjs 拼接到此。
 
    为什么不写 require("./locales")：
    Obsidian 注入的 require 是白名单函数，只认 obsidian / @codemirror /
    @lezer 与 Electron 的 window.require，**不解析插件的相对路径** ——
    require("./x") 会返回 undefined，插件直接加载失败。
 
-   改动流程：改源文件 → node bundle-inline.js <插件目录> → 跑 sync-plugins.ps1
+   改动流程：改源文件 → node bundle-inline.cjs → 提交
    ============================================================ */
 
 /* ---------- 来自 locales.js ---------- */
 /* Reading Rail Sidebar —— 界面字符串表。
    含面板内、弹窗内、Notice 与设置页的全部界面文字。 */
+
 
 const COMMON = {
   zh: {
@@ -67,6 +68,19 @@ const COMMON = {
     "common.reset": "Restore defaults",
     "common.reset.done": "Settings restored to defaults",
     "common.clear": "Clear",
+  },
+  ar: {
+    "settings.language.name": "لغة الواجهة",
+    "settings.language.desc":
+      "لغة صفحة الإعدادات والأوامر والتنبيهات. «اتبع أوبسيديان» يتبع لغة التطبيق نفسه.",
+    "sponsor.title": "دعم التطوير",
+    "sponsor.body":
+      "البلوجن ده مستقل ومجاني ومفتوح المصدر، من غير أي ارتباط تجاري. لو وفّرلك وقت، تقدر تدعم استمراره من GitHub Sponsors.",
+    "meta.version": "الإصدار",
+    "meta.repository": "المستودع",
+    "common.reset": "استعادة الافتراضي",
+    "common.reset.done": "تمت استعادة الإعدادات الافتراضية",
+    "common.clear": "مسح",
   },
 };
 
@@ -96,6 +110,44 @@ const OWN = {
 
     "settings.usage":
       "面板只读地跟踪滚动，不修改正文。刻度条挂在正文容器上，点任意高度即跳到全篇对应位置。",
+    "settings.rail.name": "显示刻度条",
+    "settings.rail.desc":
+      "单独开关整条轨道。关掉后正文边上什么都不画，插件其余部分照常工作。",
+    "settings.position.name": "刻度条位置",
+    "settings.position.desc": "轨道贴在哪条边上：左右为竖排，上下为横排。",
+    "settings.position.right": "右侧",
+    "settings.position.left": "左侧",
+    "settings.position.top": "顶部",
+    "settings.position.bottom": "底部",
+    "settings.style.name": "刻度条样式",
+    "settings.style.desc":
+      "刻度：一列短刻度，长度反映该处文本的密度。进度条：一条填充的进度条，中间显示页码。",
+    "settings.style.ticks": "刻度",
+    "settings.style.progress": "进度条 + 页码",
+    "settings.pages.title": "页码怎么算",
+    "settings.pages.body":
+      "Obsidian 没有真正的分页，这里一屏算一页。总页数 = 全文高度 ÷ 可读区域高度（向上取整）；当前页 = 滚动位置 ÷ 同一高度 + 1。窗口大小、字号或正文变化时会自动重算。例：九屏长的笔记从 1 / 9 走到 9 / 9。",
+    "settings.heads.name": "标题刻度",
+    "settings.heads.desc":
+      "在每个标题处画一条刻度，长度与浓淡随层级递减（H2 最明显，H3 次之，H4 更弱）。用的是上面「标题层级」的深度，不另设深度。",
+    "settings.heads.step.name": "级差大小",
+    "settings.heads.step.desc": "只在标题刻度打开时有用：级差越大，H2 与 H3/H4 的差别越明显。",
+    "settings.preview.name": "长按预览标题",
+    "settings.preview.desc":
+      "在刻度条上长按，显示该处的部分标题；按住拖动可逐个部分移动，松手才跳过去。关掉后点击与拖动和原版完全一致。",
+    "settings.heads.normal": "级差适中",
+    "settings.heads.strong": "级差明显",
+    "settings.haptic.name": "触感强度",
+    "settings.haptic.desc":
+      "在刻度条上拖动、跨过一节时给一次轻微振动。桌面端没有振动，改为刻度条闪一下。",
+    "settings.immersive.name": "沉浸阅读",
+    "settings.immersive.desc":
+      "阅读时藏掉 Obsidian 自己的界面：底部状态栏、手机底栏按钮、笔记头部（含 ⋮ 菜单）。点一下正文界面就回来；命令面板里的「显示 Obsidian 界面」随时也能叫回来。界面只是隐去，占的位置不变，所以文字不会跳动。编辑视图不受影响。",
+    "command.chrome": "显示 Obsidian 界面",
+    "settings.haptic.off": "关闭",
+    "settings.haptic.light": "轻",
+    "settings.haptic.medium": "中",
+    "settings.haptic.strong": "强",
     "settings.level.name": "标题层级",
     "settings.level.desc": "面板里显示到哪一级标题（从 H2 起）。",
     "settings.level.opt2": "仅 H2",
@@ -138,6 +190,45 @@ const OWN = {
 
     "settings.usage":
       "The panel tracks scrolling read-only and never edits the note. The tick ruler hangs off the content container; click any height to jump to that position.",
+    "settings.rail.name": "Show the rail",
+    "settings.rail.desc":
+      "Its own switch for the whole rail. Off means nothing is drawn on the note's edge; everything else keeps working.",
+    "settings.position.name": "Rail position",
+    "settings.position.desc":
+      "Which edge of the note the rail sits on: left or right (vertical), top or bottom (horizontal).",
+    "settings.position.right": "Right",
+    "settings.position.left": "Left",
+    "settings.position.top": "Top",
+    "settings.position.bottom": "Bottom",
+    "settings.style.name": "Rail style",
+    "settings.style.desc":
+      "Ticks: a column of short ticks whose length shows how dense the text is. Progress bar: a filled bar with the page number inside.",
+    "settings.style.ticks": "Ticks",
+    "settings.style.progress": "Progress bar with page number",
+    "settings.pages.title": "How the page number is calculated",
+    "settings.pages.body":
+      "Obsidian has no real pages, so one page here is one screenful. Total pages = note height ÷ the height of the reading area (rounded up); current page = scroll position ÷ the same height + 1. It updates by itself when the window size, font size or the text changes. Example: a note nine screens long starts at 1 / 9 and ends at 9 / 9.",
+    "settings.heads.name": "Heading marks",
+    "settings.heads.desc":
+      "Draws a mark at each heading, longer and stronger the higher the level (H2 stands out most, then H3, then H4). It follows the heading-depth setting above instead of adding a second one.",
+    "settings.heads.step.name": "Size of the step",
+    "settings.heads.step.desc": "Only matters while heading marks are on: the bigger the step, the more H2 stands apart from H3/H4.",
+    "settings.preview.name": "Long-press preview",
+    "settings.preview.desc":
+      "Press and hold on the rail to see the section title under your finger; drag to walk through sections, release to jump there. Off keeps tap and drag exactly as upstream.",
+    "settings.heads.normal": "Clear steps",
+    "settings.heads.strong": "Strong steps",
+    "settings.haptic.name": "Haptic strength",
+    "settings.haptic.desc":
+      "A light buzz each time the pointer crosses into another section while you drag along the rail. Desktop has no vibration, so the rail flashes briefly instead.",
+    "settings.immersive.name": "Immersive reading",
+    "settings.immersive.desc":
+      "While reading, hide Obsidian's own interface: the status bar, the mobile bottom bar and the note header (including the ⋮ menu). Tap the note to bring it back; the command \"Show Obsidian interface\" also restores it at any time. Everything is hidden with opacity/transform, so its space stays reserved and the text never shifts. Edit view is unaffected.",
+    "command.chrome": "Show Obsidian interface",
+    "settings.haptic.off": "Off",
+    "settings.haptic.light": "Light",
+    "settings.haptic.medium": "Medium",
+    "settings.haptic.strong": "Strong",
     "settings.level.name": "Heading levels",
     "settings.level.desc": "How deep the panel lists headings (starting at H2).",
     "settings.level.opt2": "H2 only",
@@ -155,8 +246,92 @@ const OWN = {
     "settings.reset.desc":
       "Reset heading levels, progress display, position memory and tick fading.",
   },
+
+  ar: {
+    "meta.desc":
+      "تقدّم القراءة وتنقّل العناوين وذاكرة موضع القراءة في لوحة جانبية، مع مسطرة على حرف النوتة.",
+
+    "view.name": "المسار",
+
+    "command.open": "افتح لوحة مسار القراءة",
+    "command.toggle": "بدّل لوحة مسار القراءة",
+    "command.resume": "ارجع لآخر موضع قراءة في النوتة",
+
+    "notice.noRightLeaf": "مش قادر أفتح الشريط الجانبي",
+    "notice.noNote": "مفيش نوتة مفتوحة",
+    "notice.noMemory": "النوتة دي لسه ملهاش موضع قراءة محفوظ",
+    "notice.lastRead": "آخر قراءة {pct}%",
+    "notice.previewOnly": "حوّل لعرض القراءة قبل التنقّل",
+
+    "panel.empty": "افتح نوتة Markdown عشان مسار القراءة يشتغل",
+    "panel.noHeadings": "النوتة دي مفيهاش عناوين H2 تصلح",
+    "panel.previewHint": "التقدّم مش بيتتبع في المعاينة الحية — حوّل لعرض القراءة",
+    "panel.sectionCount": "{i} / {n} جزء",
+    "panel.sectionCountUnknown": "— / {n} جزء",
+    "panel.atTop": "(أول النوتة)",
+    "panel.resumeHint": "آخر قراءة {pct}% · ارجع",
+
+    "settings.usage":
+      "اللوحة بتتابع التمرير للقراءة بس ومش بتعدّل النوتة. المسطرة معلّقة على حاوية النص، واضغط في أي ارتفاع تروح للنقطة دي.",
+    "settings.rail.name": "إظهار الشريط",
+    "settings.rail.desc":
+      "مفتاح لوحده للشريط كله. مقفول = مفيش أي حاجة بتترسم على حرف النوتة، وباقي البلوجن شغال عادي.",
+    "settings.position.name": "مكان الشريط",
+    "settings.position.desc":
+      "الشريط اللي بتتنقّل بيه في النوتة: يمين أو شمال (رأسي)، فوق أو تحت (أفقي).",
+    "settings.position.right": "يمين",
+    "settings.position.left": "شمال",
+    "settings.position.top": "فوق",
+    "settings.position.bottom": "تحت",
+    "settings.style.name": "شكل الشريط",
+    "settings.style.desc":
+      "شرطات: عمود شرطات طولها بيوضّح كثافة النص. شريط تقدّم: شريط ممتلئ بنسبة اللي قريته وجواه رقم الصفحة.",
+    "settings.style.ticks": "شرطات",
+    "settings.style.progress": "شريط تقدّم برقم الصفحة",
+    "settings.pages.title": "رقم الصفحة بيتحسب إزاي",
+    "settings.pages.body":
+      "أوبسيديان مفيهوش صفحات، فالصفحة هنا = قد شاشة العرض. عدد الصفحات = طول النوتة ÷ ارتفاع المنطقة اللي بتقرأ فيها (تقريب لأعلى)، والصفحة الحالية = موضع التمرير ÷ نفس الارتفاع + 1. بيتحدّث لوحده لما حجم الشاشة أو حجم الخط أو النص يتغيّر. مثال: نوتة طولها ٩ شاشات تبدأ عند 1 / 9 وتنتهي عند 9 / 9.",
+    "settings.heads.name": "علامات العناوين",
+    "settings.heads.desc":
+      "بيحط شرطة عند كل عنوان، طولها ووضوحها بيقل كل ما تنزل في الدرجة (H2 أوضح حاجة، وبعده H3، وبعده H4). بتمشي على إعداد «مستوى العناوين» اللي فوق، مش إعداد تاني.",
+    "settings.heads.step.name": "قد إيه الدرجات مختلفة",
+    "settings.heads.step.desc": "بيفرق بس لما علامات العناوين شغالة: كل ما الفرق يكبر، H2 يبان أوضح من H3 وH4.",
+    "settings.preview.name": "معاينة العنوان بالضغط المطوّل",
+    "settings.preview.desc":
+      "تضغط مطوّل على الشريط يظهر عنوان الجزء اللي عند النقطة دي، وتحرّك إيدك يتنقّل بين الأجزاء، وأول ما تسيب النوتة تروح هناك. مقفول = الضغط والسحب زي الأصل بالظبط.",
+    "settings.heads.normal": "فرق واضح",
+    "settings.heads.strong": "فرق أقوى",
+    "settings.haptic.name": "قوة الاهتزاز",
+    "settings.haptic.desc":
+      "هزّة خفيفة كل ما تعدّي من جزء لجزء وإنت بتسحب على الشريط. على الكمبيوتر مفيش اهتزاز، فبيبان وميض خفيف على الشريط بدلًا منه.",
+    "settings.immersive.name": "القراءة الغامرة",
+    "settings.immersive.desc":
+      "وإنت بتقرأ، بيتخفي واجهة أوبسيديان: شريط الحالة تحت، وأزرار التليفون تحت، وهد النوتة اللي فيه النقط التلاتة. اضغط على النص مرة واحدة ترجع، وكمان فيه أمر في لوحة الأوامر اسمه «إظهار واجهة أوبسيديان» يرجّعها في أي وقت. الإخفاء بالشفافية والتحريك بس، فمكانها بيفضل محجوز والنص مبيترحلش. وضع التحرير مش بيتأثر.",
+    "command.chrome": "إظهار واجهة أوبسيديان",
+    "settings.haptic.off": "مقفول",
+    "settings.haptic.light": "خفيف",
+    "settings.haptic.medium": "متوسط",
+    "settings.haptic.strong": "قوي",
+    "settings.level.name": "مستوى العناوين",
+    "settings.level.desc": "لحد أي مستوى تتعرض العناوين في اللوحة (من H2).",
+    "settings.level.opt2": "H2 بس",
+    "settings.level.opt3": "H2–H3",
+    "settings.level.opt4": "H2–H4",
+    "settings.progress.name": "إظهار التقدّم",
+    "settings.progress.desc": "يعرض نسبة القراءة وشريط التقدّم فوق اللوحة.",
+    "settings.memory.name": "حفظ موضع القراءة",
+    "settings.memory.desc": "يحفظ الموضع لكل ملف ويقترح الرجوع له لما تفتحه تاني.",
+    "settings.fade.name": "تخفيت الشرطات المقروءة",
+    "settings.fade.desc":
+      "الشرطات اللي عدّيتها بتقصر وتبهت، فتبان آثار القراءة. مقفول افتراضيًا لأنه بيخلي المسطرة كلها باهتة.",
+    "settings.reset.name": "استعادة الإعدادات الافتراضية",
+    "settings.reset.desc":
+      "يرجّع مستوى العناوين وإظهار التقدّم وذاكرة الموضع وتخفيت الشرطات لقيمها الأصلية.",
+  },
 };
+
 const LOCALES = buildLocales();
+
 /** 把公共表与本插件表合并；插件缺某语言时回落到英语。 */
 function buildLocales() {
   const out = {};
@@ -186,11 +361,14 @@ function buildLocales() {
    这份 i18n.js 在四个自研插件里是同一份（各自复制，因为插件是独立仓库、
    不能互相 require）。改动请四处同步。 */
 
+
+
 /** 设置页语言下拉框的定义顺序。 */
 const LANGUAGE_OPTIONS = [
   { id: "auto", label: "跟随 Obsidian / Follow Obsidian" },
   { id: "zh", label: "简体中文" },
   { id: "en", label: "English" },
+  { id: "ar", label: "العربية" },
 ];
 
 /**
@@ -257,6 +435,7 @@ function bindI18n(plugin) {
  *   第二条时改数据即可，不用动渲染代码。
  */
 
+
 const SPONSORS = [
   { label: "GitHub Sponsors", url: "https://github.com/sponsors/yunmin311" },
 ];
@@ -288,14 +467,32 @@ const DEFAULTS = {
   // 「读过的刻度变灰」默认关 —— qy：它会把整列刻度压得看不清。
   // 想要阅读痕迹时，在设置里打开即可（default false，不是删掉）。
   ticksReadFade: false,
-  // 界面语言：auto / zh / en（见 i18n.js）。
+  // 界面语言：auto / zh / en / ar（见 i18n.js）。
   language: "auto",
+  // ---- 0.3.0 新增，每个特性一个独立开关，互不牵连 ----
+  // 上面的名字、默认值一律没动。下面这些的默认值 = 原版的样子：
+  // 轨道开着（原版一直有）、在右边、形状是刻度、标题刻度关着（原版是隐藏的）。
+  // 外观类默认值等用户看过四个位置 × 两种形状之后再定。
+  showRail: true, // 整条轨道显示 / 不显示
+  railPosition: "right", // right / left / top / bottom
+  railStyle: "ticks", // ticks（密度刻度）或 progress（进度条 + 页码）
+  headMarksOn: false, // 标题刻度显示 / 不显示
+  headMarks: "normal", // 标题刻度的级差：normal / strong
+  preview: true, // 长按显示部分标题
+  haptic: "light", // 触感强度：off / light / medium / strong
+  immersive: false, // 沉浸阅读：藏掉 Obsidian 自己的界面
 };
 
 const MEMORY_LIMIT = 300;
 const SAVE_DELAY_MS = 900;
 const ANCHOR_OFFSET = 28;
 const RESUME_MIN_DELTA = 0.05;
+
+// 长按多久进入「预览标题」状态，以及移动多少像素算拖动而不是长按
+const LONG_PRESS_MS = 380;
+const DRAG_SLOP = 6;
+// 触感强度 → navigator.vibrate 的毫秒数（0 = 完全关掉）
+const HAPTIC_LEVELS = { off: 0, light: 12, medium: 28, strong: 50 };
 
 class ReadingRailView extends ItemView {
   constructor(leaf, plugin) {
@@ -789,6 +986,114 @@ class ReadingRailSettingTab extends PluginSettingTab {
     });
 
     new Setting(containerEl)
+      .setName(t("settings.rail.name"))
+      .setDesc(t("settings.rail.desc"))
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.settings.showRail)
+          .onChange(async (value) => {
+            this.plugin.settings.showRail = value;
+            await this.plugin.saveAll();
+            this.plugin.refreshTicks();
+          })
+      );
+
+    new Setting(containerEl)
+      .setName(t("settings.position.name"))
+      .setDesc(t("settings.position.desc"))
+      .addDropdown((drop) =>
+        drop
+          .addOption("right", t("settings.position.right"))
+          .addOption("left", t("settings.position.left"))
+          .addOption("top", t("settings.position.top"))
+          .addOption("bottom", t("settings.position.bottom"))
+          .setValue(this.plugin.settings.railPosition)
+          .onChange(async (value) => {
+            this.plugin.settings.railPosition = value;
+            await this.plugin.saveAll();
+            this.plugin.refreshTicks();
+          })
+      );
+
+    new Setting(containerEl)
+      .setName(t("settings.style.name"))
+      .setDesc(t("settings.style.desc"))
+      .addDropdown((drop) =>
+        drop
+          .addOption("ticks", t("settings.style.ticks"))
+          .addOption("progress", t("settings.style.progress"))
+          .setValue(this.plugin.settings.railStyle)
+          .onChange(async (value) => {
+            this.plugin.settings.railStyle = value;
+            await this.plugin.saveAll();
+            this.plugin.refreshTicks();
+          })
+      );
+
+    containerEl.createDiv({ cls: "rrs-usage" }, (el) => {
+      el.createEl("p", { text: t("settings.pages.title") });
+      el.createEl("p", { text: t("settings.pages.body") });
+    });
+
+    new Setting(containerEl)
+      .setName(t("settings.heads.name"))
+      .setDesc(t("settings.heads.desc"))
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.settings.headMarksOn)
+          .onChange(async (value) => {
+            this.plugin.settings.headMarksOn = value;
+            await this.plugin.saveAll();
+            this.plugin.refreshTicks();
+          })
+      );
+
+    new Setting(containerEl)
+      .setName(t("settings.heads.step.name"))
+      .setDesc(t("settings.heads.step.desc"))
+      .addDropdown((drop) =>
+        drop
+          .addOption("normal", t("settings.heads.normal"))
+          .addOption("strong", t("settings.heads.strong"))
+          .setValue(this.plugin.settings.headMarks)
+          .onChange(async (value) => {
+            this.plugin.settings.headMarks = value;
+            await this.plugin.saveAll();
+            this.plugin.refreshTicks();
+          })
+      );
+
+    new Setting(containerEl)
+      .setName(t("settings.preview.name"))
+      .setDesc(t("settings.preview.desc"))
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.settings.preview)
+          .onChange(async (value) => {
+            this.plugin.settings.preview = value;
+            await this.plugin.saveAll();
+          })
+      );
+
+    new Setting(containerEl)
+      .setName(t("settings.haptic.name"))
+      .setDesc(t("settings.haptic.desc"))
+      .addDropdown((drop) =>
+        drop
+          .addOption("off", t("settings.haptic.off"))
+          .addOption("light", t("settings.haptic.light"))
+          .addOption("medium", t("settings.haptic.medium"))
+          .addOption("strong", t("settings.haptic.strong"))
+          .setValue(this.plugin.settings.haptic)
+          .onChange(async (value) => {
+            this.plugin.settings.haptic = value;
+            await this.plugin.saveAll();
+            // 选完立刻给一次，方便判断强度合不合适（选「关」时 haptic() 自己会跳过）
+            this.plugin.haptic();
+          })
+      );
+
+    new Setting(containerEl)
       .setName(t("settings.level.name"))
       .setDesc(t("settings.level.desc"))
       .addDropdown((drop) =>
@@ -826,6 +1131,19 @@ class ReadingRailSettingTab extends PluginSettingTab {
           .onChange(async (value) => {
             this.plugin.settings.rememberPosition = value;
             await this.plugin.saveAll();
+          })
+      );
+
+    new Setting(containerEl)
+      .setName(t("settings.immersive.name"))
+      .setDesc(t("settings.immersive.desc"))
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.settings.immersive)
+          .onChange(async (value) => {
+            this.plugin.settings.immersive = value;
+            await this.plugin.saveAll();
+            this.plugin.applyImmersive();
           })
       );
 
@@ -935,11 +1253,19 @@ class ReadingRailSidebarPlugin extends Plugin {
       callback: () => this.resumeActiveFile(),
     });
 
+    this.addCommand({
+      id: "toggle-obsidian-chrome",
+      name: t("command.chrome"),
+      callback: () => this.toggleChrome(),
+    });
+
     this.addSettingTab(new ReadingRailSettingTab(this.app, this));
+    this.setupImmersive();
   }
 
   onunload() {
     this.teardownTicks();
+    this.teardownImmersive();
     // 插件被禁用时把面板一并收掉，避免留下一个渲染不出来的空 leaf。
     // 面板位置由 workspace 自己记；重新启用后从 ribbon / 命令再打开即可。
     this.app.workspace.detachLeavesOfType(VIEW_TYPE);
@@ -1024,10 +1350,29 @@ class ReadingRailSidebarPlugin extends Plugin {
     }
   }
 
-  /* ---------- 右侧刻度条 ----------
-     在阅读视图右缘铺一列均匀的短横线，用来取代原生的上下滚动条
-     （原生滚动条由 styles.css 隐掉）。刻度不带语义，就是一把尺子：
-     点任意高度即跳到全篇对应百分比，当前所在位置有一条高亮杠跟着走。 */
+  /* ---------- 正文边缘的轨道 ----------
+     轨道挂在正文容器 .view-content 上（不是 view.containerEl —— 后者包含顶部的
+     文件名与编辑/阅读切换按钮，浮层压上去会连点都点不到）。
+
+     两个维度都由设置决定：
+       · 位置 railPosition：right / left（竖排）、top / bottom（横排）；
+       · 形状 railStyle：ticks（长度反映文本密度的刻度）或 progress
+         （填充式进度条，中间显示估算页码）。
+     原生滚动条由 styles.css 隐掉，这条轨道就是它的替代品。
+
+     手势：
+       · 轻点：跳到该处；
+       · 按住拖动：连续定位（scrub）；
+       · 长按（约 0.4s）不动：进入预览，气泡显示该处的部分标题，拖动时只换标题
+         不滚正文，松手才跳过去。每次跨过一部分，给一次轻微触感反馈。 */
+
+  /** 横排（上/下）还是竖排（左/右） */
+  get railHorizontal() {
+    return (
+      this.settings.railPosition === "top" ||
+      this.settings.railPosition === "bottom"
+    );
+  }
 
   setupTicks() {
     this.app.workspace.onLayoutReady(() => this.refreshTicks());
@@ -1037,6 +1382,8 @@ class ReadingRailSidebarPlugin extends Plugin {
     this.registerEvent(
       this.app.workspace.on("layout-change", () => this.refreshTicks())
     );
+    // 窗口尺寸 / 横竖屏切换 / 分屏拖动：刻度根数和页码都依赖可用高度，必须重算
+    this.registerDomEvent(window, "resize", () => this.refreshTicks());
     // Obsidian may change a Markdown view's mode without changing the active leaf.
     // Compare only the active view/mode here; do not repaint on every interval.
     this.registerInterval(window.setInterval(() => {
@@ -1047,8 +1394,11 @@ class ReadingRailSidebarPlugin extends Plugin {
     }, 500));
   }
 
-  /** 找到当前 Markdown 视图与它的 scroller，必要时重挂刻度条 */
+  /** 找到当前 Markdown 视图与它的 scroller，必要时重挂轨道 */
   refreshTicks() {
+    // 独立开关：整条轨道关掉时，什么都不挂
+    if (!this.settings.showRail) return this.teardownTicks();
+
     const view = this.app.workspace.getActiveViewOfType(MarkdownView);
     if (!view || !view.containerEl) return this.teardownTicks();
 
@@ -1076,8 +1426,14 @@ class ReadingRailSidebarPlugin extends Plugin {
 
     this.ticksFilePath = view.file ? view.file.path : "";
 
-    // 同一视图 + 同一 scroller：只重算尺寸与位置，不重建 DOM
-    if (this.ticksHost === host && this.ticksScroller === scroller) {
+    // 同一视图 + 同一 scroller + 同一外观：只重算尺寸与位置，不重建 DOM
+    const same =
+      this.ticksHost === host &&
+      this.ticksScroller === scroller &&
+      this.ticksPosition === this.settings.railPosition &&
+      this.ticksStyle === this.settings.railStyle &&
+      this.ticksHeadMarks === this.settings.headMarks;
+    if (same) {
       this.paintTicks();
       this.updateTicks();
       return;
@@ -1088,12 +1444,39 @@ class ReadingRailSidebarPlugin extends Plugin {
     this.ticksScroller = scroller;
     this.ticksView = view;
     this.ticksMode = view.getMode && view.getMode();
+    this.ticksPosition = this.settings.railPosition;
+    this.ticksStyle = this.settings.railStyle;
+    this.ticksHeadMarks = this.settings.headMarks;
 
     const el = createDiv();
-    el.className = "rrs-ticks";
+    // 位置与形状直接写进 className：样式表里 .rrs-ticks--right / --style-progress
+    // 这些类名就是全部几何定义的入口，JS 只负责选一个。
+    el.className =
+      "rrs-ticks rrs-ticks--" +
+      this.ticksPosition +
+      " rrs-ticks--style-" +
+      this.ticksStyle +
+      " rrs-ticks--heads-" +
+      (this.settings.headMarks === "strong" ? "strong" : "normal");
     host.appendChild(el);
     this.ticksEl = el;
+    // 位置也挂到正文容器上：外部主题 / 自定义片段想针对某一种摆法改样式时
+    // 有个钩子可用（插件自己的样式只认 .rrs-ticks--* 那两个类）。
+    host.classList.remove(
+      "rrs-host--right", "rrs-host--left", "rrs-host--top", "rrs-host--bottom"
+    );
+    host.classList.add("rrs-host--" + this.ticksPosition);
+
+    // 长按预览的标题气泡挂在正文容器上（不是轨道上）：轨道只有二十来像素宽，
+    // 气泡要能伸到正文上方，挂在窄容器里会被自己的边界困住。
+    const tip = createDiv();
+    tip.className = "rrs-ticks__tip";
+    tip.style.display = "none";
+    host.appendChild(tip);
+    this.ticksTipEl = tip;
+
     this.attachTicksDrag();
+    this.buildRailChildren();
 
     this.ticksOnScroll = () => {
       if (this.ticksFrame !== null) return;
@@ -1108,36 +1491,74 @@ class ReadingRailSidebarPlugin extends Plugin {
     this.updateTicks();
   }
 
-  /** 铺刻度：轨道线 + 基础刻度（均匀）+ 标题刻度（按文中位置落点） */
-  paintTicks() {
+  /** 按当前形状重建轨道内部结构（切换形状、根数变化、重新挂载时调用） */
+  buildRailChildren() {
     const el = this.ticksEl;
     if (!el) return;
 
-    const h = el.clientHeight || 0;
-    // 每约 16px 一根（原 24px，qy 要求根数 ×1.5）
-    const count = Math.max(24, Math.min(120, Math.round(h / 16) || 24));
-    if (count !== this.ticksCount || !el.childElementCount) {
-      el.empty();
+    el.empty();
+    this.ticksBaseEl = null;
+    this.ticksHeadEl = null;
+    this.ticksNowEl = null;
+    this.ticksFillEl = null;
+    this.ticksPageEl = null;
+    this.ticksCount = 0;
+    this.ticksPageText = null;
 
+    if (this.ticksStyle === "progress") {
+      // 进度条：一条轨道 + 填充 + 页码。页码写在条里，不另占地方。
+      const track = el.createDiv({ cls: "rrs-ticks__track" });
+      this.ticksFillEl = track.createDiv({ cls: "rrs-ticks__fill" });
+      this.ticksPageEl = track.createDiv({ cls: "rrs-ticks__page" });
+    } else {
+      const horizontal = this.railHorizontal;
+      const len = (horizontal ? el.clientWidth : el.clientHeight) || 0;
+      // 每约 16px 一根（原 24px，qy 要求根数 ×1.5）
+      const count = Math.max(24, Math.min(120, Math.round(len / 16) || 24));
       const base = el.createDiv({ cls: "rrs-ticks__base" });
       for (let i = 0; i < count; i++) {
         base.createDiv({ cls: "rrs-ticks__tick" });
       }
       this.ticksBaseEl = base;
-      this.ticksHeadEl = el.createDiv({ cls: "rrs-ticks__heads" });
       this.ticksNowEl = el.createDiv({ cls: "rrs-ticks__now" });
       this.ticksCount = count;
     }
 
-    // 密度驱动：长度反映该处的文本密度
-    this.paintDensity();
+    // 标题刻度：两种形状都有，位置按标题在文中的百分比落点。
+    // 长度与浓度由层级决定（H1 最长最实，越深越短越淡），级差由设置里的
+    // headMarks 决定（styles.css 的 .rrs-ticks--heads-* 只改长度与浓度）。
+    this.ticksHeadEl = el.createDiv({ cls: "rrs-ticks__heads" });
 
+    // 长按预览时标出指针所在位置的细线
+    const ghost = el.createDiv({ cls: "rrs-ticks__ghost" });
+    ghost.style.display = "none";
+    this.ticksGhostEl = ghost;
+  }
+
+  /** 铺轨道：形状是刻度时算密度；两种形状都要算标题落点（预览要用） */
+  paintTicks() {
+    const el = this.ticksEl;
+    if (!el) return;
+
+    if (this.ticksStyle === "progress") {
+      if (!this.ticksFillEl) this.buildRailChildren();
+    } else {
+      const horizontal = this.railHorizontal;
+      const len = (horizontal ? el.clientWidth : el.clientHeight) || 0;
+      const count = Math.max(24, Math.min(120, Math.round(len / 16) || 24));
+      if (!this.ticksBaseEl || count !== this.ticksCount) {
+        this.buildRailChildren();
+      }
+    }
+
+    this.paintDensity();
     this.paintHeads();
   }
 
   /**
    * 按「该处的文本密度」给每根刻度定长 —— 内容密的地方长、稀的地方短，
-   * 效果类似 B站 / YouTube 进度条底下那条峰值曲线，但仍以刻度的形式呈现。
+   * 效果类似视频进度条底下那条峰值曲线，但仍以刻度的形式呈现。
+   * 竖排时长度是宽度，横排时长度是高度（见 setTickExtent）。
    */
   paintDensity() {
     const base = this.ticksBaseEl;
@@ -1162,10 +1583,10 @@ class ReadingRailSidebarPlugin extends Plugin {
     const hi = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.92))];
     const span = hi - lo || 1;
 
-    // 最短的那档（MIN_W）不动，只把「超出最短的部分」整体压短 ——
+    // 最短的那档（MIN_EXTENT）不动，只把「超出最短的部分」整体压短 ——
     // 压的是幅度（26px → 20px），不是等比缩放整根，所以最长档从 34 收到 28。
-    const MIN_W = 8; // 最稀处（保持不变）
-    const MAX_W = 28; // 最密处（原 34，qy 要求整体缩短）
+    const MIN_EXTENT = 8; // 最稀处（保持不变）
+    const MAX_EXTENT = 28; // 最密处（原 34，qy 要求整体缩短）
 
     for (let i = 0; i < count; i++) {
       const local = Math.max(0, Math.min(1, (sums[i] - lo) / span));
@@ -1174,8 +1595,15 @@ class ReadingRailSidebarPlugin extends Plugin {
       // gamma 0.85：把中段略微抬高。1.0 时矮处几乎全平看不出起伏，
       // 试过 0.6 又会让大片刻度顶到最长，反而糊成一片。
       t = Math.pow(t, 0.85);
-      ticks[i].style.width = (MIN_W + t * (MAX_W - MIN_W)).toFixed(1) + "px";
+      this.setTickExtent(ticks[i], MIN_EXTENT + t * (MAX_EXTENT - MIN_EXTENT));
     }
+  }
+
+  /** 刻度的长度：竖排改宽度，横排改高度 */
+  setTickExtent(tick, px) {
+    const value = px.toFixed(1) + "px";
+    if (this.railHorizontal) tick.style.height = value;
+    else tick.style.width = value;
   }
 
   /**
@@ -1271,37 +1699,53 @@ class ReadingRailSidebarPlugin extends Plugin {
   }
 
   /**
-   * 标题刻度：取阅读视图里的全部 h1–h6，按它们在文档中的像素位置换算成
-   * 百分比落点；长度按层级区分（H1 最长，越深越短）。
-   * 标题扎堆的地方刻度自然就密 —— 这就是「按文字密度区分」的来源。
-   * 同时把每根的位置存进 ticksHeadings，供滚动时判定「当前是哪一杠」。
+   * 标题落点：取正文里的全部 h1–h6，按它们在文档中的像素位置换算成百分比，
+   * 同时记下标题文字 —— 长按预览就是靠这份表把「指针在哪」翻成「哪一部分」。
    */
   paintHeads() {
     const scroller = this.ticksScroller;
-    const box = this.ticksHeadEl;
-    if (!scroller || !box) return;
+    if (!scroller) return;
 
     const total = scroller.scrollHeight || 1;
     const scrollerTop = scroller.getBoundingClientRect().top;
     const scrollTop = scroller.scrollTop;
     const heads = this.collectHeadingEls(scroller);
 
-    const positions = [];
-    box.empty();
+    // 标题刻度用的就是设置页里已有的「标题层级」（maxLevel），不另开一个深度设置：
+    // 面板列到哪一级，轨道上的刻度就画到哪一级，两处永远是同一套标题。
+    const maxLevel = this.settings.maxLevel || 3;
+    const items = [];
     for (const node of heads) {
       const level = Number(String(node.tagName).slice(1)) || 2;
+      if (level < 2 || level > maxLevel) continue;
       const offset = node.getBoundingClientRect().top - scrollerTop + scrollTop;
       const p = Math.min(1, Math.max(0, offset / total));
-      const tick = box.createDiv({ cls: "rrs-ticks__head" });
-      tick.dataset.level = String(Math.min(level, 4));
-      tick.style.top = p * 100 + "%";
-      positions.push(p);
+      items.push({
+        p,
+        level,
+        title: String(node.textContent || "").trim(),
+      });
     }
-    this.ticksHeadings = positions;
+    this.ticksHeadingItems = items;
+
+    this.ticksHeadings = items.map((item) => item.p);
+
+    const box = this.ticksHeadEl;
+    if (box) {
+      box.empty();
+      if (this.settings.headMarksOn) {
+        for (const item of items) {
+          const tick = box.createDiv({ cls: "rrs-ticks__head" });
+          tick.dataset.level = String(Math.min(item.level, 4));
+          if (this.railHorizontal) tick.style.left = item.p * 100 + "%";
+          else tick.style.top = item.p * 100 + "%";
+        }
+      }
+    }
 
     // 阅读视图的正文是异步渲染的：首次挂载时可能一个标题都还没进 DOM。
-    // 这时延迟再算一次，否则刻度会一直空着，而且不会自己恢复。
-    if (!heads.length && !this.ticksHeadRetry) {
+    // 这时延迟再算一次，否则预览会一直查不到标题，而且不会自己恢复。
+    if (!items.length && !this.ticksHeadRetry) {
       this.ticksHeadRetry = true;
       window.setTimeout(() => {
         this.ticksHeadRetry = false;
@@ -1332,26 +1776,47 @@ class ReadingRailSidebarPlugin extends Plugin {
   }
 
   /**
-   * 滚动时更新三样东西：
-   *   ① 当前位置的高亮杠
+   * 估算页码。Obsidian 没有分页，所以这里把「一屏」当成一页：
+   *   总页数 = 正文总高 ÷ 可见高度（向上取整）
+   *   当前页 = 已滚动高度 ÷ 可见高度 + 1
+   * 全部取实时布局值，窗口尺寸、字号、正文一改就自然跟着变。
+   */
+  pageInfo(scroller) {
+    const height = scroller.clientHeight || 1;
+    const totalHeight = scroller.scrollHeight || height;
+    const total = Math.max(1, Math.ceil(totalHeight / height));
+    const cur = Math.min(
+      total,
+      Math.max(1, Math.floor(scroller.scrollTop / height) + 1)
+    );
+    return { cur, total };
+  }
+
+  /**
+   * 滚动时更新四样东西：
+   *   ① 当前位置的高亮杠（进度条形状下是填充长度）
    *   ② 基础刻度的「读过」状态（缩短 + 变淡）—— 由 ticksReadFade 控制，默认关
    *   ③ 当前所在标题那一杠的高亮
+   *   ④ 进度条里的页码
    */
   updateTicks() {
     const scroller = this.ticksScroller;
-    const now = this.ticksNowEl;
-    if (!scroller || !now) return;
+    if (!scroller) return;
 
     const max = scroller.scrollHeight - scroller.clientHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / max)) : 0;
-    now.style.top = p * 100 + "%";
+    const horizontal = this.railHorizontal;
+
+    const now = this.ticksNowEl;
+    if (now) {
+      if (horizontal) now.style.left = p * 100 + "%";
+      else now.style.top = p * 100 + "%";
+    }
 
     const base = this.ticksBaseEl;
     // ⚠️ 这里是**插件类**的方法，this 就是插件实例 ——
     // 不能再写 this.plugin.settings（那是 View / SettingTab 里的写法），
     // 会抛 "Cannot read properties of undefined (reading 'settings')"。
-    // 之前没暴露：paintTicks 在 clientHeight 为 0 时不建 baseEl，
-    // && 短路让右边永远不执行；真机上 clientHeight 不为 0，于是必崩。
     if (base && this.settings.ticksReadFade) {
       const ticks = base.children;
       const last = ticks.length - 1;
@@ -1361,7 +1826,27 @@ class ReadingRailSidebarPlugin extends Plugin {
       }
     }
 
+    if (this.ticksStyle === "progress") {
+      if (this.ticksFillEl) {
+        if (horizontal) this.ticksFillEl.style.width = p * 100 + "%";
+        else this.ticksFillEl.style.height = p * 100 + "%";
+      }
+      this.updatePageLabel(scroller);
+    }
+
     this.updateActiveHead(p);
+  }
+
+  /** 进度条中间的「当前页 / 总页数」 */
+  updatePageLabel(scroller) {
+    const el = this.ticksPageEl;
+    if (!el) return;
+    const info = this.pageInfo(scroller);
+    const text = info.cur + " / " + info.total;
+    if (text !== this.ticksPageText) {
+      this.ticksPageText = text;
+      el.setText(text);
+    }
   }
 
   /** 当前所在的那个标题，让对应的刻度亮起来 */
@@ -1382,82 +1867,361 @@ class ReadingRailSidebarPlugin extends Plugin {
     }
   }
 
-  /** 点刻度条任意高度 → 平滑滚到全篇对应百分比 */
-  /* ---------- 刻度条拖拽 ----------
-     按住刻度条上下拖，页面跟着走 —— 等价于拖原生的滚动条。
-     按下即定位（所以「点击跳转」也一并包含了），拖动过程直接设 scrollTop，
-     不做平滑动画，保证跟手。 */
+  /* ---------- 手势 ----------
+     轻点 = 跳到该处；按住拖动 = 连续定位；
+     长按（LONG_PRESS_MS）不动 = 进入预览：气泡显示该处的部分标题，拖动只换标题，
+     松手才跳。移动超过 DRAG_SLOP 就算拖动，取消长按。 */
 
   attachTicksDrag() {
     const el = this.ticksEl;
     if (!el) return;
+
+    const reset = () => {
+      if (this.ticksLongTimer) {
+        window.clearTimeout(this.ticksLongTimer);
+        this.ticksLongTimer = null;
+      }
+      this.ticksPress = null;
+      this.ticksDragging = false;
+      this.ticksPreviewing = false;
+      el.classList.remove("is-dragging");
+      el.classList.remove("is-previewing");
+      this.hidePreview();
+    };
+    this.ticksResetPress = reset;
 
     this.ticksOnDown = (ev) => {
       if (ev.button !== 0) return;
       if (!this.ticksScroller) return;
       ev.preventDefault();
       ev.stopPropagation();
-      this.ticksDragging = true;
-      el.classList.add("is-dragging");
       try {
         el.setPointerCapture(ev.pointerId);
       } catch (e) {
         /* 指针捕获失败也不影响后续 move */
       }
-      this.scrollToTicksY(ev.clientY);
+      const p = this.ticksPointToProgress(ev.clientX, ev.clientY);
+      // 原行为原样保留：按下即定位（所以「点击跳转」也一并包含了），
+      // 拖动时后续 move 继续跟手。长按只是叠在上面的第二层手势。
+      this.scrollToProgress(p);
+      this.ticksPress = {
+        id: ev.pointerId,
+        x: ev.clientX,
+        y: ev.clientY,
+        p,
+        moved: false,
+      };
+      this.ticksDragging = false;
+      this.ticksPreviewing = false;
+      this.ticksLastSection = -1;
+
+      if (!this.settings.preview) return;
+
+      // 长按计时：到点时如果还按着、也没移动，就进预览
+      this.ticksLongTimer = window.setTimeout(() => {
+        this.ticksLongTimer = null;
+        const press = this.ticksPress;
+        if (!press || press.moved) return;
+        this.ticksPreviewing = true;
+        el.classList.add("is-previewing");
+        this.showPreview(press.p, press.x, press.y);
+        this.haptic();
+      }, LONG_PRESS_MS);
     };
 
     this.ticksOnMove = (ev) => {
-      if (!this.ticksDragging) return;
+      const press = this.ticksPress;
+      if (!press || ev.pointerId !== press.id) return;
+
+      if (!this.ticksPreviewing && !this.ticksDragging) {
+        const dx = ev.clientX - press.x;
+        const dy = ev.clientY - press.y;
+        if (Math.abs(dx) + Math.abs(dy) < DRAG_SLOP) return;
+        press.moved = true;
+        if (this.ticksLongTimer) {
+          window.clearTimeout(this.ticksLongTimer);
+          this.ticksLongTimer = null;
+        }
+        this.ticksDragging = true;
+        el.classList.add("is-dragging");
+      }
+
       ev.preventDefault();
-      this.scrollToTicksY(ev.clientY);
+      const p = this.ticksPointToProgress(ev.clientX, ev.clientY);
+      press.p = p;
+
+      if (this.ticksPreviewing) this.showPreview(p, ev.clientX, ev.clientY);
+      else this.scrollToProgress(p);
+
+      this.hapticOnSection(p);
     };
 
     this.ticksOnUp = (ev) => {
-      if (!this.ticksDragging) return;
-      this.ticksDragging = false;
-      el.classList.remove("is-dragging");
+      const press = this.ticksPress;
+      if (!press || ev.pointerId !== press.id) return;
+
+      const cancelled = ev.type === "pointercancel";
+      // 轻点 / 拖动在按下和 move 里已经定位过了，只有长按预览是「松手才跳」
+      const shouldJump = !cancelled && this.ticksPreviewing;
+      const target = press.p;
+
       try {
         el.releasePointerCapture(ev.pointerId);
       } catch (e) {
         /* 忽略 */
       }
+      reset();
+
+      // 长按预览：松手才跳；轻点：也跳；拖动：移动时已经跳过了
+      if (shouldJump) this.scrollToProgress(target);
     };
 
     el.addEventListener("pointerdown", this.ticksOnDown);
     el.addEventListener("pointermove", this.ticksOnMove);
     el.addEventListener("pointerup", this.ticksOnUp);
     el.addEventListener("pointercancel", this.ticksOnUp);
+    // 安卓长按会弹系统菜单，会把我们的长按手势顶掉
+    this.ticksOnContext = (ev) => ev.preventDefault();
+    el.addEventListener("contextmenu", this.ticksOnContext);
   }
 
-  /** 把指针的纵向位置换算成文档百分比，直接设 scrollTop（拖动时不做平滑动画） */
-  scrollToTicksY(clientY) {
+  /** 把指针位置换算成 0–1 的进度（竖排看 Y，横排看 X） */
+  ticksPointToProgress(clientX, clientY) {
     const el = this.ticksEl;
-    const scroller = this.ticksScroller;
-    if (!el || !scroller) return;
+    if (!el) return 0;
     const rect = el.getBoundingClientRect();
-    if (!rect.height) return;
-    const p = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+    const horizontal = this.railHorizontal;
+    const size = horizontal ? rect.width : rect.height;
+    if (!size) return 0;
+    const raw = horizontal
+      ? (clientX - rect.left) / size
+      : (clientY - rect.top) / size;
+    return Math.min(1, Math.max(0, raw));
+  }
+
+  /** 跳到指定进度（拖动时不做平滑动画，保证跟手） */
+  scrollToProgress(p) {
+    const scroller = this.ticksScroller;
+    if (!scroller) return;
     const max = scroller.scrollHeight - scroller.clientHeight;
     if (max <= 0) return;
     scroller.scrollTop = Math.round(p * max);
+  }
+
+  /** 这个进度落在第几个标题（-1 = 第一个标题之前） */
+  sectionIndexAt(p) {
+    const items = this.ticksHeadingItems || [];
+    let idx = -1;
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].p <= p + 0.001) idx = i;
+      else break;
+    }
+    return idx;
+  }
+
+  /** 跨过一部分就给一次触感反馈（桌面端没有振动，见 haptic 的兜底） */
+  hapticOnSection(p) {
+    const idx = this.sectionIndexAt(p);
+    if (idx === this.ticksLastSection) return;
+    this.ticksLastSection = idx;
+    this.haptic();
+  }
+
+  /**
+   * 轻微触感反馈。
+   * Android 的 WebView 只有在应用本身申请了 VIBRATE 权限时 navigator.vibrate 才有效，
+   * 桌面 Electron 没有这个 API —— 两种情况都静默失败，所以这里一定配一个看得见的
+   * 兜底：轨道内容闪一下（styles.css 的 .is-step）。
+   */
+  haptic() {
+    const ms = HAPTIC_LEVELS[this.settings.haptic] || 0;
+    // 设置里选「关」就什么反馈都不做 —— 不振动，也不闪光
+    if (!ms) return;
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(ms);
+      }
+    } catch (e) {
+      /* 没有振动能力时忽略 */
+    }
+    const el = this.ticksEl;
+    if (!el) return;
+    el.classList.add("is-step");
+    window.setTimeout(() => {
+      if (this.ticksEl) this.ticksEl.classList.remove("is-step");
+    }, 140);
+  }
+
+  /** 长按预览：定位线 + 标题气泡（没有标题就显示页码） */
+  showPreview(p, clientX, clientY) {
+    const host = this.ticksHost;
+    const rail = this.ticksEl;
+    const tip = this.ticksTipEl;
+    if (!host || !rail || !tip) return;
+
+    const scroller = this.ticksScroller;
+    const info = scroller ? this.pageInfo(scroller) : null;
+    const idx = this.sectionIndexAt(p);
+    const item = idx >= 0 ? (this.ticksHeadingItems || [])[idx] : null;
+    const title = item && item.title ? item.title : "";
+    const pageText = info ? info.cur + " / " + info.total : "";
+
+    const ghost = this.ticksGhostEl;
+    if (ghost) {
+      ghost.style.display = "";
+      if (this.railHorizontal) ghost.style.left = p * 100 + "%";
+      else ghost.style.top = p * 100 + "%";
+    }
+
+    const text = title || pageText;
+    if (tip.textContent !== text) tip.setText(text);
+    tip.style.display = "";
+
+    // 摆位：贴着轨道，且不越出正文容器
+    const hostRect = host.getBoundingClientRect();
+    const railRect = rail.getBoundingClientRect();
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    const pad = 8;
+    let left;
+    let top;
+
+    if (this.railHorizontal) {
+      left = clientX - hostRect.left - tw / 2;
+      top =
+        this.settings.railPosition === "top"
+          ? railRect.bottom - hostRect.top + pad
+          : railRect.top - hostRect.top - th - pad;
+    } else {
+      left =
+        this.settings.railPosition === "right"
+          ? railRect.left - hostRect.left - tw - pad
+          : railRect.right - hostRect.left + pad;
+      top = clientY - hostRect.top - th / 2;
+    }
+
+    const maxLeft = hostRect.width - tw - 4;
+    const maxTop = hostRect.height - th - 4;
+    left = Math.max(4, Math.min(Math.max(4, maxLeft), left));
+    top = Math.max(4, Math.min(Math.max(4, maxTop), top));
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+
+  hidePreview() {
+    if (this.ticksTipEl) this.ticksTipEl.style.display = "none";
+    if (this.ticksGhostEl) this.ticksGhostEl.style.display = "none";
+  }
+
+  /* ---------- 沉浸阅读 ----------
+     藏掉 Obsidian 自己的界面：底部状态栏、手机底栏按钮、笔记头部（含 ⋮ 菜单）。
+     三条硬规矩：
+       ① 一律用 opacity / transform 隐藏，绝不用 display:none —— 布局不动，
+          文字不会因为界面出现或消失而挪位；
+       ② 藏起来之后，点一下正文任意位置界面就回来，所以 ⋮ 菜单永远够得着；
+       ③ 命令面板里还有一条「显示 Obsidian 界面」，任何时候都能开回来。
+     只在阅读视图里生效：编辑时要靠头部和工具栏，藏了没法写。 */
+
+  setupImmersive() {
+    this.registerEvent(
+      this.app.workspace.on("layout-change", () => this.applyImmersive())
+    );
+    this.registerEvent(
+      this.app.workspace.on("active-leaf-change", () => this.applyImmersive())
+    );
+    this.applyImmersive();
+  }
+
+  /** 把沉浸状态同步到 body 上；只有当前是 Markdown 笔记时才生效 */
+  applyImmersive() {
+    const body = document.body;
+    const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+    const on = !!this.settings.immersive && !!view;
+    body.classList.toggle("rrs-immersive", on);
+    if (!on) body.classList.remove("rrs-chrome-hidden");
+    this.attachImmersiveTap(view);
+  }
+
+  /** 点正文 = 显示 / 收起界面（点链接、点标签不触发） */
+  attachImmersiveTap(view) {
+    const scroller =
+      view && view.containerEl
+        ? view.containerEl.querySelector(".markdown-preview-view") ||
+          view.containerEl.querySelector(".cm-scroller")
+        : null;
+
+    if (scroller !== this.immersiveScroller) {
+      if (this.immersiveScroller && this.immersiveOnTap) {
+        this.immersiveScroller.removeEventListener(
+          "pointerup",
+          this.immersiveOnTap
+        );
+      }
+      this.immersiveScroller = scroller;
+      this.immersiveOnTap = null;
+      if (scroller) {
+        this.immersiveOnTap = (ev) => {
+          if (!this.settings.immersive) return;
+          const target = ev.target;
+          if (
+            target &&
+            target.closest &&
+            target.closest("a, .internal-link, .external-link, .tag, .footnote-ref")
+          ) {
+            return;
+          }
+          this.toggleChrome();
+        };
+        scroller.addEventListener("pointerup", this.immersiveOnTap);
+      }
+    }
+  }
+
+  /** 显示 / 收起 Obsidian 的界面（命令面板里也挂着这一条，随时能救回来） */
+  toggleChrome() {
+    document.body.classList.toggle("rrs-chrome-hidden");
+  }
+
+  teardownImmersive() {
+    if (this.immersiveScroller && this.immersiveOnTap) {
+      this.immersiveScroller.removeEventListener(
+        "pointerup",
+        this.immersiveOnTap
+      );
+    }
+    this.immersiveScroller = null;
+    this.immersiveOnTap = null;
+    document.body.classList.remove("rrs-immersive");
+    document.body.classList.remove("rrs-chrome-hidden");
   }
 
   teardownTicks() {
     if (this.ticksScroller && this.ticksOnScroll) {
       this.ticksScroller.removeEventListener("scroll", this.ticksOnScroll);
     }
-    // 刻度条元素被移除后，挂在它身上的 pointer 监听会自然失效，这里只复位状态
+    if (this.ticksResetPress) this.ticksResetPress();
+    // 轨道元素被移除后，挂在它身上的 pointer 监听会自然失效，这里只复位状态
     this.ticksDragging = false;
+    this.ticksPreviewing = false;
     this.ticksOnDown = null;
     this.ticksOnMove = null;
     this.ticksOnUp = null;
+    this.ticksOnContext = null;
+    this.ticksResetPress = null;
     if (this.ticksFrame !== null) {
       window.cancelAnimationFrame(this.ticksFrame);
       this.ticksFrame = null;
     }
     if (this.ticksEl && this.ticksEl.parentNode) {
       this.ticksEl.parentNode.removeChild(this.ticksEl);
+    }
+    if (this.ticksTipEl && this.ticksTipEl.parentNode) {
+      this.ticksTipEl.parentNode.removeChild(this.ticksTipEl);
+    }
+    if (this.ticksHost && this.ticksHost.classList) {
+      this.ticksHost.classList.remove(
+        "rrs-host--right", "rrs-host--left", "rrs-host--top", "rrs-host--bottom"
+      );
     }
     this.ticksHost = null;
     this.ticksScroller = null;
@@ -1470,10 +2234,26 @@ class ReadingRailSidebarPlugin extends Plugin {
     this.ticksNowEl = null;
     this.ticksHeadEl = null;
     this.ticksBaseEl = null;
+    this.ticksFillEl = null;
+    this.ticksPageEl = null;
+    this.ticksPageText = null;
+    this.ticksTipEl = null;
+    this.ticksGhostEl = null;
+    this.ticksHeadingItems = null;
     this.ticksHeadings = null;
     this.ticksOnScroll = null;
     this.ticksCount = 0;
+    this.ticksPosition = null;
+    this.ticksStyle = null;
+    this.ticksLastSection = -1;
+    this.ticksHeadMarks = null;
+    this.ticksPress = null;
+    if (this.ticksLongTimer) {
+      window.clearTimeout(this.ticksLongTimer);
+      this.ticksLongTimer = null;
+    }
   }
+
 }
 
 module.exports = ReadingRailSidebarPlugin;

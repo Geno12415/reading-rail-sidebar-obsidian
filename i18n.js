@@ -21,6 +21,7 @@ const LANGUAGE_OPTIONS = [
   { id: "auto", label: "跟随 Obsidian / Follow Obsidian" },
   { id: "zh", label: "简体中文" },
   { id: "en", label: "English" },
+  { id: "ar", label: "العربية" },
 ];
 
 /**

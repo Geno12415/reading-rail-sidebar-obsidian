@@ -3,6 +3,37 @@
 All notable changes to this plugin are documented here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 0.3.0 — 2026-12-24
+
+Modified build (fork of yunmin311's plugin, same plugin id, MIT kept).
+
+- **Rail position**: right (default), left, top or bottom. Vertical rails keep
+  the upstream geometry; horizontal ones get their own layout.
+- **Rail style**: `Ticks` (upstream density ticks) or `Progress bar` — a filled
+  bar with an estimated page number inside. One page = one screenful: total
+  pages = note height ÷ reading-area height, current page = scroll ÷ the same
+  height + 1. Recomputed from live layout values on every scroll and resize.
+- **Heading marks** on the rail, shaped by heading level (H2 longest/strongest,
+  then H3, then H4). They follow the existing heading-depth setting instead of
+  adding a second depth setting; the level step is configurable (off / clear /
+  strong).
+- **Long-press preview**: hold on the rail for ~0.4 s to see the section title
+  under the pointer, drag to walk through sections, release to jump. Tap-to-jump
+  and drag-to-scrub behave exactly as before.
+- **Haptic feedback** each time the pointer crosses into another section while
+  dragging, with a strength setting (off / light / medium / strong). Where the
+  platform has no vibration (desktop, or a WebView without the permission), the
+  rail flashes briefly instead.
+- **Immersive reading** (optional, off by default): hides the status bar, the
+  mobile bottom bar and the note header while reading. Hidden with
+  opacity/transform so the layout — and the text — never shifts; one tap on the
+  note or the “Show Obsidian interface” command brings it back, so the ⋮ menu
+  stays reachable. Adapted from mrrepac/obsidian-md-reader (MIT).
+- **Arabic interface** added alongside Chinese and English.
+- `minAppVersion` raised to 1.8.7; `isDesktopOnly` stays false.
+- New tests for page maths, section lookup, axis mapping and tick extents;
+  `bundle-inline.cjs` keeps the inlined modules in `main.js` in sync.
+
 ## 0.2.3 — 2026-10-02
 
 - Combine a fixed text-density scale with per-note peaks: uniformly dense notes

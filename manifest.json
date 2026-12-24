@@ -1,9 +1,9 @@
 {
   "id": "reading-rail-sidebar",
   "name": "Reading Rail Sidebar",
-  "version": "0.2.3",
-  "minAppVersion": "1.4.0",
-  "description": "Track reading progress in a sidebar panel with a heading outline, a density rail, and per-file resume positions.",
+  "version": "0.3.0",
+  "minAppVersion": "1.8.7",
+  "description": "Reading progress in a sidebar panel plus a rail on any edge of the note: ticks or a progress bar with an estimated page number, heading marks by level, long-press to preview the section title, and optional immersive reading.",
   "author": "yunmin311",
   "authorUrl": "https://github.com/yunmin311",
   "isDesktopOnly": false

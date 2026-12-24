@@ -30,6 +30,19 @@ const COMMON = {
     "common.reset.done": "Settings restored to defaults",
     "common.clear": "Clear",
   },
+  ar: {
+    "settings.language.name": "لغة الواجهة",
+    "settings.language.desc":
+      "لغة صفحة الإعدادات والأوامر والتنبيهات. «اتبع أوبسيديان» يتبع لغة التطبيق نفسه.",
+    "sponsor.title": "دعم التطوير",
+    "sponsor.body":
+      "البلوجن ده مستقل ومجاني ومفتوح المصدر، من غير أي ارتباط تجاري. لو وفّرلك وقت، تقدر تدعم استمراره من GitHub Sponsors.",
+    "meta.version": "الإصدار",
+    "meta.repository": "المستودع",
+    "common.reset": "استعادة الافتراضي",
+    "common.reset.done": "تمت استعادة الإعدادات الافتراضية",
+    "common.clear": "مسح",
+  },
 };
 
 const OWN = {
@@ -58,6 +71,44 @@ const OWN = {
 
     "settings.usage":
       "面板只读地跟踪滚动，不修改正文。刻度条挂在正文容器上，点任意高度即跳到全篇对应位置。",
+    "settings.rail.name": "显示刻度条",
+    "settings.rail.desc":
+      "单独开关整条轨道。关掉后正文边上什么都不画，插件其余部分照常工作。",
+    "settings.position.name": "刻度条位置",
+    "settings.position.desc": "轨道贴在哪条边上：左右为竖排，上下为横排。",
+    "settings.position.right": "右侧",
+    "settings.position.left": "左侧",
+    "settings.position.top": "顶部",
+    "settings.position.bottom": "底部",
+    "settings.style.name": "刻度条样式",
+    "settings.style.desc":
+      "刻度：一列短刻度，长度反映该处文本的密度。进度条：一条填充的进度条，中间显示页码。",
+    "settings.style.ticks": "刻度",
+    "settings.style.progress": "进度条 + 页码",
+    "settings.pages.title": "页码怎么算",
+    "settings.pages.body":
+      "Obsidian 没有真正的分页，这里一屏算一页。总页数 = 全文高度 ÷ 可读区域高度（向上取整）；当前页 = 滚动位置 ÷ 同一高度 + 1。窗口大小、字号或正文变化时会自动重算。例：九屏长的笔记从 1 / 9 走到 9 / 9。",
+    "settings.heads.name": "标题刻度",
+    "settings.heads.desc":
+      "在每个标题处画一条刻度，长度与浓淡随层级递减（H2 最明显，H3 次之，H4 更弱）。用的是上面「标题层级」的深度，不另设深度。",
+    "settings.heads.step.name": "级差大小",
+    "settings.heads.step.desc": "只在标题刻度打开时有用：级差越大，H2 与 H3/H4 的差别越明显。",
+    "settings.preview.name": "长按预览标题",
+    "settings.preview.desc":
+      "在刻度条上长按，显示该处的部分标题；按住拖动可逐个部分移动，松手才跳过去。关掉后点击与拖动和原版完全一致。",
+    "settings.heads.normal": "级差适中",
+    "settings.heads.strong": "级差明显",
+    "settings.haptic.name": "触感强度",
+    "settings.haptic.desc":
+      "在刻度条上拖动、跨过一节时给一次轻微振动。桌面端没有振动，改为刻度条闪一下。",
+    "settings.immersive.name": "沉浸阅读",
+    "settings.immersive.desc":
+      "阅读时藏掉 Obsidian 自己的界面：底部状态栏、手机底栏按钮、笔记头部（含 ⋮ 菜单）。点一下正文界面就回来；命令面板里的「显示 Obsidian 界面」随时也能叫回来。界面只是隐去，占的位置不变，所以文字不会跳动。编辑视图不受影响。",
+    "command.chrome": "显示 Obsidian 界面",
+    "settings.haptic.off": "关闭",
+    "settings.haptic.light": "轻",
+    "settings.haptic.medium": "中",
+    "settings.haptic.strong": "强",
     "settings.level.name": "标题层级",
     "settings.level.desc": "面板里显示到哪一级标题（从 H2 起）。",
     "settings.level.opt2": "仅 H2",
@@ -100,6 +151,45 @@ const OWN = {
 
     "settings.usage":
       "The panel tracks scrolling read-only and never edits the note. The tick ruler hangs off the content container; click any height to jump to that position.",
+    "settings.rail.name": "Show the rail",
+    "settings.rail.desc":
+      "Its own switch for the whole rail. Off means nothing is drawn on the note's edge; everything else keeps working.",
+    "settings.position.name": "Rail position",
+    "settings.position.desc":
+      "Which edge of the note the rail sits on: left or right (vertical), top or bottom (horizontal).",
+    "settings.position.right": "Right",
+    "settings.position.left": "Left",
+    "settings.position.top": "Top",
+    "settings.position.bottom": "Bottom",
+    "settings.style.name": "Rail style",
+    "settings.style.desc":
+      "Ticks: a column of short ticks whose length shows how dense the text is. Progress bar: a filled bar with the page number inside.",
+    "settings.style.ticks": "Ticks",
+    "settings.style.progress": "Progress bar with page number",
+    "settings.pages.title": "How the page number is calculated",
+    "settings.pages.body":
+      "Obsidian has no real pages, so one page here is one screenful. Total pages = note height ÷ the height of the reading area (rounded up); current page = scroll position ÷ the same height + 1. It updates by itself when the window size, font size or the text changes. Example: a note nine screens long starts at 1 / 9 and ends at 9 / 9.",
+    "settings.heads.name": "Heading marks",
+    "settings.heads.desc":
+      "Draws a mark at each heading, longer and stronger the higher the level (H2 stands out most, then H3, then H4). It follows the heading-depth setting above instead of adding a second one.",
+    "settings.heads.step.name": "Size of the step",
+    "settings.heads.step.desc": "Only matters while heading marks are on: the bigger the step, the more H2 stands apart from H3/H4.",
+    "settings.preview.name": "Long-press preview",
+    "settings.preview.desc":
+      "Press and hold on the rail to see the section title under your finger; drag to walk through sections, release to jump there. Off keeps tap and drag exactly as upstream.",
+    "settings.heads.normal": "Clear steps",
+    "settings.heads.strong": "Strong steps",
+    "settings.haptic.name": "Haptic strength",
+    "settings.haptic.desc":
+      "A light buzz each time the pointer crosses into another section while you drag along the rail. Desktop has no vibration, so the rail flashes briefly instead.",
+    "settings.immersive.name": "Immersive reading",
+    "settings.immersive.desc":
+      "While reading, hide Obsidian's own interface: the status bar, the mobile bottom bar and the note header (including the ⋮ menu). Tap the note to bring it back; the command \"Show Obsidian interface\" also restores it at any time. Everything is hidden with opacity/transform, so its space stays reserved and the text never shifts. Edit view is unaffected.",
+    "command.chrome": "Show Obsidian interface",
+    "settings.haptic.off": "Off",
+    "settings.haptic.light": "Light",
+    "settings.haptic.medium": "Medium",
+    "settings.haptic.strong": "Strong",
     "settings.level.name": "Heading levels",
     "settings.level.desc": "How deep the panel lists headings (starting at H2).",
     "settings.level.opt2": "H2 only",
@@ -116,6 +206,88 @@ const OWN = {
     "settings.reset.name": "Restore defaults",
     "settings.reset.desc":
       "Reset heading levels, progress display, position memory and tick fading.",
+  },
+
+  ar: {
+    "meta.desc":
+      "تقدّم القراءة وتنقّل العناوين وذاكرة موضع القراءة في لوحة جانبية، مع مسطرة على حرف النوتة.",
+
+    "view.name": "المسار",
+
+    "command.open": "افتح لوحة مسار القراءة",
+    "command.toggle": "بدّل لوحة مسار القراءة",
+    "command.resume": "ارجع لآخر موضع قراءة في النوتة",
+
+    "notice.noRightLeaf": "مش قادر أفتح الشريط الجانبي",
+    "notice.noNote": "مفيش نوتة مفتوحة",
+    "notice.noMemory": "النوتة دي لسه ملهاش موضع قراءة محفوظ",
+    "notice.lastRead": "آخر قراءة {pct}%",
+    "notice.previewOnly": "حوّل لعرض القراءة قبل التنقّل",
+
+    "panel.empty": "افتح نوتة Markdown عشان مسار القراءة يشتغل",
+    "panel.noHeadings": "النوتة دي مفيهاش عناوين H2 تصلح",
+    "panel.previewHint": "التقدّم مش بيتتبع في المعاينة الحية — حوّل لعرض القراءة",
+    "panel.sectionCount": "{i} / {n} جزء",
+    "panel.sectionCountUnknown": "— / {n} جزء",
+    "panel.atTop": "(أول النوتة)",
+    "panel.resumeHint": "آخر قراءة {pct}% · ارجع",
+
+    "settings.usage":
+      "اللوحة بتتابع التمرير للقراءة بس ومش بتعدّل النوتة. المسطرة معلّقة على حاوية النص، واضغط في أي ارتفاع تروح للنقطة دي.",
+    "settings.rail.name": "إظهار الشريط",
+    "settings.rail.desc":
+      "مفتاح لوحده للشريط كله. مقفول = مفيش أي حاجة بتترسم على حرف النوتة، وباقي البلوجن شغال عادي.",
+    "settings.position.name": "مكان الشريط",
+    "settings.position.desc":
+      "الشريط اللي بتتنقّل بيه في النوتة: يمين أو شمال (رأسي)، فوق أو تحت (أفقي).",
+    "settings.position.right": "يمين",
+    "settings.position.left": "شمال",
+    "settings.position.top": "فوق",
+    "settings.position.bottom": "تحت",
+    "settings.style.name": "شكل الشريط",
+    "settings.style.desc":
+      "شرطات: عمود شرطات طولها بيوضّح كثافة النص. شريط تقدّم: شريط ممتلئ بنسبة اللي قريته وجواه رقم الصفحة.",
+    "settings.style.ticks": "شرطات",
+    "settings.style.progress": "شريط تقدّم برقم الصفحة",
+    "settings.pages.title": "رقم الصفحة بيتحسب إزاي",
+    "settings.pages.body":
+      "أوبسيديان مفيهوش صفحات، فالصفحة هنا = قد شاشة العرض. عدد الصفحات = طول النوتة ÷ ارتفاع المنطقة اللي بتقرأ فيها (تقريب لأعلى)، والصفحة الحالية = موضع التمرير ÷ نفس الارتفاع + 1. بيتحدّث لوحده لما حجم الشاشة أو حجم الخط أو النص يتغيّر. مثال: نوتة طولها ٩ شاشات تبدأ عند 1 / 9 وتنتهي عند 9 / 9.",
+    "settings.heads.name": "علامات العناوين",
+    "settings.heads.desc":
+      "بيحط شرطة عند كل عنوان، طولها ووضوحها بيقل كل ما تنزل في الدرجة (H2 أوضح حاجة، وبعده H3، وبعده H4). بتمشي على إعداد «مستوى العناوين» اللي فوق، مش إعداد تاني.",
+    "settings.heads.step.name": "قد إيه الدرجات مختلفة",
+    "settings.heads.step.desc": "بيفرق بس لما علامات العناوين شغالة: كل ما الفرق يكبر، H2 يبان أوضح من H3 وH4.",
+    "settings.preview.name": "معاينة العنوان بالضغط المطوّل",
+    "settings.preview.desc":
+      "تضغط مطوّل على الشريط يظهر عنوان الجزء اللي عند النقطة دي، وتحرّك إيدك يتنقّل بين الأجزاء، وأول ما تسيب النوتة تروح هناك. مقفول = الضغط والسحب زي الأصل بالظبط.",
+    "settings.heads.normal": "فرق واضح",
+    "settings.heads.strong": "فرق أقوى",
+    "settings.haptic.name": "قوة الاهتزاز",
+    "settings.haptic.desc":
+      "هزّة خفيفة كل ما تعدّي من جزء لجزء وإنت بتسحب على الشريط. على الكمبيوتر مفيش اهتزاز، فبيبان وميض خفيف على الشريط بدلًا منه.",
+    "settings.immersive.name": "القراءة الغامرة",
+    "settings.immersive.desc":
+      "وإنت بتقرأ، بيتخفي واجهة أوبسيديان: شريط الحالة تحت، وأزرار التليفون تحت، وهد النوتة اللي فيه النقط التلاتة. اضغط على النص مرة واحدة ترجع، وكمان فيه أمر في لوحة الأوامر اسمه «إظهار واجهة أوبسيديان» يرجّعها في أي وقت. الإخفاء بالشفافية والتحريك بس، فمكانها بيفضل محجوز والنص مبيترحلش. وضع التحرير مش بيتأثر.",
+    "command.chrome": "إظهار واجهة أوبسيديان",
+    "settings.haptic.off": "مقفول",
+    "settings.haptic.light": "خفيف",
+    "settings.haptic.medium": "متوسط",
+    "settings.haptic.strong": "قوي",
+    "settings.level.name": "مستوى العناوين",
+    "settings.level.desc": "لحد أي مستوى تتعرض العناوين في اللوحة (من H2).",
+    "settings.level.opt2": "H2 بس",
+    "settings.level.opt3": "H2–H3",
+    "settings.level.opt4": "H2–H4",
+    "settings.progress.name": "إظهار التقدّم",
+    "settings.progress.desc": "يعرض نسبة القراءة وشريط التقدّم فوق اللوحة.",
+    "settings.memory.name": "حفظ موضع القراءة",
+    "settings.memory.desc": "يحفظ الموضع لكل ملف ويقترح الرجوع له لما تفتحه تاني.",
+    "settings.fade.name": "تخفيت الشرطات المقروءة",
+    "settings.fade.desc":
+      "الشرطات اللي عدّيتها بتقصر وتبهت، فتبان آثار القراءة. مقفول افتراضيًا لأنه بيخلي المسطرة كلها باهتة.",
+    "settings.reset.name": "استعادة الإعدادات الافتراضية",
+    "settings.reset.desc":
+      "يرجّع مستوى العناوين وإظهار التقدّم وذاكرة الموضع وتخفيت الشرطات لقيمها الأصلية.",
   },
 };
 
